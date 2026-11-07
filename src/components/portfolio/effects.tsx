@@ -47,7 +47,7 @@ export function ParticleField({ className }: { className?: string }) {
       ctx.clearRect(0, 0, w, h);
       const max = 130;
       for (let i = 0; i < pts.length; i++) {
-        const p = pts[i];
+        const p = pts[i]!;
         if (!reduce) {
           p.x += p.vx;
           p.y += p.vy;
@@ -55,7 +55,7 @@ export function ParticleField({ className }: { className?: string }) {
           if (p.y < 0 || p.y > h) p.vy *= -1;
         }
         for (let j = i + 1; j < pts.length; j++) {
-          const q = pts[j];
+          const q = pts[j]!;
           const dx = p.x - q.x;
           const dy = p.y - q.y;
           const d = Math.hypot(dx, dy);
@@ -94,7 +94,9 @@ export function ParticleField({ className }: { className?: string }) {
       mouse.y = e.clientY - rect.top;
     };
 
-    const io = new IntersectionObserver(([entry]) => {
+    const io = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
       const was = running;
       running = entry.isIntersecting;
       if (running && !was && !reduce) raf = requestAnimationFrame(draw);

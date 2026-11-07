@@ -51,25 +51,26 @@ export function useActiveSection(ids: readonly string[]) {
 /** Typewriter that cycles through phrases. */
 export function useTypewriter(phrases: string[], { type = 70, erase = 35, hold = 1600 } = {}) {
   const [text, setText] = useState("");
-  const state = useRef({ i: 0, deleting: false });
+  const state = useRef({ i: 0, len: 0, deleting: false });
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const tick = () => {
-      const { i, deleting } = state.current;
-      const full = phrases[i % phrases.length];
-      setText((prev) => {
-        const next = deleting ? full.slice(0, prev.length - 1) : full.slice(0, prev.length + 1);
-        let delay = deleting ? erase : type;
-        if (!deleting && next === full) {
-          state.current.deleting = true;
-          delay = hold;
-        } else if (deleting && next === "") {
-          state.current = { i: i + 1, deleting: false };
-          delay = 300;
-        }
-        timer = setTimeout(tick, delay);
-        return next;
-      });
+      const st = state.current;
+      const full = phrases[st.i % phrases.length] ?? "";
+      st.len += st.deleting ? -1 : 1;
+      let delay = st.deleting ? erase : type;
+      if (!st.deleting && st.len >= full.length) {
+        st.len = full.length;
+        st.deleting = true;
+        delay = hold;
+      } else if (st.deleting && st.len <= 0) {
+        st.len = 0;
+        st.deleting = false;
+        st.i += 1;
+        delay = 300;
+      }
+      setText(full.slice(0, st.len));
+      timer = setTimeout(tick, delay);
     };
     timer = setTimeout(tick, 500);
     return () => clearTimeout(timer);

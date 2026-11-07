@@ -32,7 +32,7 @@ export function LearningThroughProjects() {
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {learningThroughProjects.map((item, i) => {
-            const Icon = projIcons[i % projIcons.length];
+            const Icon = projIcons[i % projIcons.length]!;
             return (
               <Reveal
                 key={item.title}
@@ -105,7 +105,7 @@ export function Education() {
             </p>
             <ul className="mt-6 space-y-4">
               {learningFocus.map((f, i) => {
-                const Icon = focusIcons[i % focusIcons.length];
+                const Icon = focusIcons[i % focusIcons.length]!;
                 return (
                   <li key={f.title} className="flex gap-4 rounded-2xl border border-border bg-background/40 p-4 transition-colors hover:border-cyan/40">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent">

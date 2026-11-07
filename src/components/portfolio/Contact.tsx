@@ -142,7 +142,7 @@ function Field({
 }: {
   name: keyof ContactInput;
   label: string;
-  error?: string;
+  error?: string | undefined;
   textarea?: boolean;
   placeholder?: string;
   type?: string;
