@@ -175,7 +175,7 @@ export function Footer() {
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div>
             <a href="#home" className="font-display text-3xl font-extrabold">
-              MS<span className="text-cyan">.</span>
+              {profile.logo}
             </a>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
               Designed & Built by {profile.name}

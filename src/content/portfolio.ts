@@ -16,7 +16,7 @@ import salesImg from "@/assets/project-sales.jpg";
 export const profile = {
   name: "Mohammed Shadil PK",
   shortName: "Shadil",
-  logo: "MS.",
+  logo: "MSPK",
   title: "Data Analyst",
   status: "Fresher",
   typingPhrases: [
