@@ -78,7 +78,7 @@ It includes:
 ## 📬 Connect With Me
 
 - **GitHub:** [github.com/mohammedshadil](https://github.com/mohammedshadil)
-- **LinkedIn:** linkedin.com/in/mohammed-shadil-pk-135571399
+- **LinkedIn:** [linkedin.com/in/mohammed-shadil-pk-135571399]
 
 
 I'm always interested in connecting with professionals, learning new technologies, and exploring opportunities in Data Analytics.
