@@ -233,7 +233,7 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
-          <span className="font-display absolute top-4 left-5 text-5xl font-extrabold text-foreground/90 drop-shadow-lg">
+          <span className="glass font-display absolute top-4 left-4 rounded-2xl px-4 py-1.5 text-3xl font-extrabold text-foreground shadow-card">
             {project.number}
           </span>
         </div>

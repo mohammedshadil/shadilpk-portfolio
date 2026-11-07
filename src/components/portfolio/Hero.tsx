@@ -18,7 +18,7 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
         <FloatingChip className="top-[22%] right-[8%]" delay="0s" label="SUM(Revenue)" />
         <FloatingChip className="bottom-[22%] right-[16%]" delay="-2s" label="SELECT * FROM insights" />
-        <FloatingChip className="top-[30%] left-[3%] hidden xl:flex" delay="-4s" label="df.describe()" />
+        <FloatingChip className="top-[14%] right-[34%] hidden xl:flex" delay="-4s" label="df.describe()" />
       </div>
 
       <div className="relative mx-auto w-full max-w-6xl">
