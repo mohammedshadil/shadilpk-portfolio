@@ -38,8 +38,8 @@ export const profile = {
 
 // PLACEHOLDERS — replace with your real details.
 export const contact = {
-  email: "your.email@example.com",
-  linkedin: "https://www.linkedin.com/in/your-profile",
+  email: "pkshadil031@gmail.com",
+  linkedin: "https://linkedin.com/in/mohammed-shadil-pk-135571399",
   github: "https://github.com/your-username",
   web3formsAccessKey: "",
 };
@@ -156,13 +156,13 @@ export const projects: Project[] = [
   },
 ];
 
-// PLACEHOLDERS — replace with your real education. Add more objects for more entries.
+// Add more objects for more entries. Leave coursework [] to hide the chips.
 export const education = [
   {
-    qualification: "Degree / Qualification",
-    institution: "Institution Name",
-    year: "Graduation Year",
-    coursework: ["Relevant Course 1", "Relevant Course 2", "Relevant Course 3"],
+    qualification: "Bachelor of Computer Applications",
+    institution: "Malabar College of Advanced Studies, Vengara",
+    year: "2026",
+    coursework: [] as string[],
   },
 ];
 

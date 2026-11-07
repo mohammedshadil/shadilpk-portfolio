@@ -80,16 +80,20 @@ export function Education() {
                   </div>
                   <h3 className="font-display mt-4 text-2xl font-bold">{e.qualification}</h3>
                   <p className="mt-1 text-muted-foreground">{e.institution}</p>
-                  <p className="mt-6 font-mono text-xs tracking-widest text-muted-foreground uppercase">
-                    Relevant coursework
-                  </p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {e.coursework.map((c, j) => (
-                      <li key={j} className="rounded-full border border-border bg-background/50 px-3 py-1 text-sm">
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
+                  {e.coursework.length > 0 && (
+                    <>
+                      <p className="mt-6 font-mono text-xs tracking-widest text-muted-foreground uppercase">
+                        Relevant coursework
+                      </p>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {e.coursework.map((c, j) => (
+                          <li key={j} className="rounded-full border border-border bg-background/50 px-3 py-1 text-sm">
+                            {c}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
                 </div>
               </Reveal>
             ))}
