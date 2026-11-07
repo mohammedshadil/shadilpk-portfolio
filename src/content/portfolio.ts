@@ -40,7 +40,7 @@ export const profile = {
 export const contact = {
   email: "pkshadil031@gmail.com",
   linkedin: "https://linkedin.com/in/mohammed-shadil-pk-135571399",
-  github: "https://github.com/your-username",
+  github: "https://github.com/mohammedshadil",
   web3formsAccessKey: "",
 };
 

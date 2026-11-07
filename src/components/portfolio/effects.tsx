@@ -228,7 +228,7 @@ export function Loader() {
         ))}
       </div>
       <p className="font-display text-3xl font-extrabold tracking-tight">
-        MS<span className="text-cyan">.</span>
+        MSPK<span className="text-cyan">.</span>
       </p>
       <div className="h-px w-40 overflow-hidden bg-border">
         <div
