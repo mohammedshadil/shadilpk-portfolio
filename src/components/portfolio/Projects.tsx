@@ -15,7 +15,7 @@ export function Projects() {
           description="Analytics projects built on real datasets — from data cleaning and modeling to interactive dashboards."
         />
 
-        <FeaturedProject project={featured} />
+        {featured && <FeaturedProject project={featured} />}
 
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           {rest.map((p, i) => (
