@@ -1,0 +1,233 @@
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  PORTFOLIO CONTENT — edit everything about the site here.
+ * ─────────────────────────────────────────────────────────────
+ *  • Leave a URL as "" to show a "coming soon" state instead of a link.
+ *  • Replace public/resume.pdf with your real resume (same file name).
+ *  • Contact form: paste a free Web3Forms access key (https://web3forms.com)
+ *    into `contact.web3formsAccessKey` to receive messages in your inbox.
+ *    While it is empty, the form opens the visitor's email app instead.
+ */
+
+import olistImg from "@/assets/project-olist.jpg";
+import mealmateImg from "@/assets/project-mealmate.jpg";
+import salesImg from "@/assets/project-sales.jpg";
+
+export const profile = {
+  name: "Mohammed Shadil PK",
+  shortName: "Shadil",
+  logo: "MS.",
+  title: "Data Analyst",
+  status: "Fresher",
+  typingPhrases: [
+    "Turning Data into Insights",
+    "Power BI Developer",
+    "Data Visualization Enthusiast",
+    "Analytical Problem Solver",
+  ],
+  intro: [
+    "I'm an aspiring Data Analyst passionate about transforming raw data into meaningful insights and interactive visual experiences. I enjoy exploring datasets, uncovering patterns, and building data-driven solutions that help businesses make smarter decisions.",
+    "With hands-on experience in Power BI, SQL, Python, Excel, and data visualization, I aim to turn complex information into clear and actionable insights.",
+  ],
+  about: [
+    "I'm Mohammed Shadil PK, a passionate and motivated aspiring Data Analyst. I enjoy working with data, discovering meaningful patterns, and presenting information through compelling visualizations.",
+    "As a fresher, I'm continuously developing my analytical and technical skills through practical projects and real-world datasets. My goal is to transform data into valuable business insights and contribute to data-driven decision-making.",
+  ],
+  resumeUrl: "/resume.pdf",
+};
+
+// PLACEHOLDERS — replace with your real details.
+export const contact = {
+  email: "your.email@example.com",
+  linkedin: "https://www.linkedin.com/in/your-profile",
+  github: "https://github.com/your-username",
+  web3formsAccessKey: "",
+};
+
+export type SkillGroup = {
+  title: string;
+  icon: "chart" | "code" | "analysis" | "design";
+  blurb: string;
+  skills: string[];
+};
+
+export const skillGroups: SkillGroup[] = [
+  {
+    title: "Data Visualization",
+    icon: "chart",
+    blurb: "Interactive dashboards and models that make numbers readable.",
+    skills: [
+      "Microsoft Power BI",
+      "Power BI Dashboard Development",
+      "DAX",
+      "Power Query",
+      "Data Modeling",
+    ],
+  },
+  {
+    title: "Programming & Querying",
+    icon: "code",
+    blurb: "Pulling, shaping and exploring data with code.",
+    skills: ["SQL", "Python"],
+  },
+  {
+    title: "Data Analysis",
+    icon: "analysis",
+    blurb: "From messy spreadsheets to clean, trustworthy insight.",
+    skills: [
+      "Microsoft Excel",
+      "Data Cleaning",
+      "Exploratory Data Analysis",
+      "Data Visualization",
+      "Business Intelligence",
+    ],
+  },
+  {
+    title: "Design",
+    icon: "design",
+    blurb: "Designing reports people actually understand.",
+    skills: ["Dashboard Design", "Data Storytelling", "Analytical Problem Solving"],
+  },
+];
+
+export type Project = {
+  number: string;
+  title: string;
+  tools: string[];
+  /** Shown when `tools` is empty, e.g. while the stack is unconfirmed. */
+  toolsPlaceholder?: string;
+  description: string;
+  features?: string[];
+  highlight?: string;
+  image: string;
+  imageAlt: string;
+  liveUrl: string;
+  githubUrl: string;
+  featured?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    number: "01",
+    title: "Olist E-Commerce Sales Analysis",
+    tools: ["Power BI", "DAX", "Power Query", "Data Modeling"],
+    description:
+      "An end-to-end e-commerce analytics project using the Brazilian Olist dataset. The project focuses on analyzing sales performance, customer behavior, product performance, delivery operations, payment methods, and geographical trends.",
+    features: [
+      "Executive Overview",
+      "Sales Analysis",
+      "Customer Analysis",
+      "Product Analysis",
+      "Order Analysis",
+      "Geographic Analysis",
+      "Payment Analysis",
+      "Time Analysis",
+    ],
+    highlight:
+      "Interactive 8-page Power BI dashboard with business-focused KPIs and visual insights.",
+    image: olistImg,
+    imageAlt: "Preview of the Olist e-commerce Power BI dashboard",
+    liveUrl: "",
+    githubUrl: "",
+    featured: true,
+  },
+  {
+    number: "02",
+    title: "MealMate",
+    tools: [],
+    toolsPlaceholder: "Tech stack — to be confirmed",
+    description:
+      "A project focused on MealMate, designed to provide a convenient and user-friendly food-related experience.",
+    image: mealmateImg,
+    imageAlt: "Concept preview of the MealMate project",
+    liveUrl: "",
+    githubUrl: "",
+  },
+  {
+    number: "03",
+    title: "Sales Analysis Dashboard",
+    tools: ["Power BI", "Excel", "Data Visualization"],
+    description:
+      "A sales analytics dashboard designed to explore business performance, track important sales metrics, and communicate insights through interactive visualizations.",
+    image: salesImg,
+    imageAlt: "Preview of the sales analysis dashboard",
+    liveUrl: "",
+    githubUrl: "",
+  },
+];
+
+// PLACEHOLDERS — replace with your real education. Add more objects for more entries.
+export const education = [
+  {
+    qualification: "Degree / Qualification",
+    institution: "Institution Name",
+    year: "Graduation Year",
+    coursework: ["Relevant Course 1", "Relevant Course 2", "Relevant Course 3"],
+  },
+];
+
+export const learningFocus = [
+  {
+    title: "Data Analytics",
+    text: "Sharpening analysis workflows — cleaning, exploring and questioning real-world datasets.",
+  },
+  {
+    title: "Business Intelligence",
+    text: "Translating business questions into KPIs, models and decision-ready reports.",
+  },
+  {
+    title: "Data Visualization",
+    text: "Studying visual design principles to tell clearer stories with charts and dashboards.",
+  },
+];
+
+// PLACEHOLDERS — replace or add certifications. Leave credentialUrl "" if none.
+export const certifications = [
+  {
+    name: "Certification Name",
+    issuer: "Issuing Organization",
+    date: "Completion Date",
+    credentialUrl: "",
+  },
+  {
+    name: "Certification Name",
+    issuer: "Issuing Organization",
+    date: "Completion Date",
+    credentialUrl: "",
+  },
+  {
+    name: "Certification Name",
+    issuer: "Issuing Organization",
+    date: "Completion Date",
+    credentialUrl: "",
+  },
+];
+
+export const learningThroughProjects = [
+  {
+    title: "Hands-on Data Analytics Projects",
+    text: "Working end-to-end on real public datasets — from raw files to finished insights.",
+  },
+  {
+    title: "Practical Power BI Dashboard Development",
+    text: "Building multi-page reports with DAX measures, drill-throughs and clean layouts.",
+  },
+  {
+    title: "Data Cleaning and Transformation",
+    text: "Shaping messy data with Power Query, Excel and Python so it can be trusted.",
+  },
+  {
+    title: "Business-Oriented Data Analysis",
+    text: "Framing every analysis around the business question it needs to answer.",
+  },
+];
+
+export const navLinks = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
+  { id: "certifications", label: "Certifications" },
+  { id: "contact", label: "Contact" },
+] as const;
