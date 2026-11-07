@@ -20,7 +20,7 @@ export function About() {
           <Reveal className="glass gradient-border relative overflow-hidden rounded-3xl p-8 shadow-card">
             <div className="flex items-center gap-5">
               <div className="relative grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-brand">
-                <span className="font-display text-3xl font-extrabold text-primary-foreground">MS</span>
+                <span className="font-display text-base font-extrabold text-primary-foreground">MSPK</span>
                 <span className="absolute -inset-1 -z-10 rounded-2xl bg-brand opacity-50 blur-lg" />
               </div>
               <div>
