@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio copy, links, placeholders and project data live in `src/content/portfolio.ts`; components only render it — so the owner can edit content in one place.
+- The site is a single scrolling page (`src/routes/index.tsx`) with section ids matching `navLinks`; the nav highlights the active section by scroll position — because the owner asked for smooth-scroll one-page navigation.
+- Contact form posts to Web3Forms when an access key is set in the content file, otherwise falls back to a prefilled mailto link — keeps the site free-hosting friendly with no backend.
+- Resume download serves `public/resume.pdf`; replace the file, keep the name.
