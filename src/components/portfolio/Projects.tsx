@@ -1,4 +1,4 @@
-import { useRef, type MouseEvent } from "react";
+import { useRef, type MouseEvent, type ReactNode } from "react";
 import { ArrowUpRight, Check, Github, LayoutDashboard } from "lucide-react";
 import { projects, type Project } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
@@ -66,8 +66,8 @@ function LinkButton({
 }: {
   href: string;
   primary?: boolean;
-  icon: React.ReactNode;
-  children: React.ReactNode;
+  icon: ReactNode;
+  children: ReactNode;
 }) {
   const base =
     "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300";
