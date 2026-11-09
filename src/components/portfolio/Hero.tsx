@@ -31,7 +31,7 @@ export function Hero() {
             Open to opportunities · {profile.status} {profile.title}
           </p>
 
-          <h1 className="font-display text-[clamp(2.1rem,10.5vw,3rem)] leading-[0.95] font-extrabold tracking-tight text-balance sm:text-7xl lg:text-[5.25rem] xl:text-8xl">
+          <h1 className="font-display text-[clamp(1.75rem,calc((100vw-3.5rem)/10.4),6rem)] leading-[0.95] font-extrabold tracking-tight text-balance">
             Hi, I'm <br className="hidden sm:block" />
             <span className="text-gradient">Mohammed Shadil PK</span>
           </h1>
