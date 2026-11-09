@@ -17,7 +17,7 @@ export function Projects() {
 
         {featured && <FeaturedProject project={featured} />}
 
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
           {rest.map((p, i) => (
             <ProjectCard key={p.number} project={p} delay={i * 120} />
           ))}
@@ -134,7 +134,7 @@ function FeaturedProject({ project }: { project: Project }) {
         <span className="pointer-events-none absolute -top-40 left-1/3 h-80 w-80 rounded-full bg-electric/25 blur-[100px]" />
         <span className="pointer-events-none absolute -bottom-40 -right-20 h-80 w-80 rounded-full bg-violet/25 blur-[100px]" />
 
-        <div className="relative grid gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center">
+        <div className="relative grid grid-cols-1 gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center">
           {/* Preview */}
           <div
             ref={tilt.ref}

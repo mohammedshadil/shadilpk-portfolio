@@ -30,7 +30,7 @@ export function LearningThroughProjects() {
           title={<>Learning Through <span className="text-gradient">Projects</span></>}
           description="As a fresher, my experience comes from building — practical, hands-on analytics work on real datasets."
         />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {learningThroughProjects.map((item, i) => {
             const Icon = projIcons[i % projIcons.length]!;
             return (
@@ -62,7 +62,7 @@ export function Education() {
           title={<>Education & <span className="text-gradient">Learning</span></>}
         />
 
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           {/* Timeline */}
           <ol className="relative space-y-8 border-l border-border pl-8 sm:pl-10">
             <span aria-hidden className="absolute top-0 -left-px h-full w-px bg-gradient-to-b from-cyan via-electric to-violet opacity-70" />
@@ -139,7 +139,7 @@ export function Certifications() {
           title={<><span className="text-gradient">Certifications</span></>}
           description="Courses and certifications that support my journey in data analytics."
         />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {certifications.map((c, i) => (
             <Reveal
               key={i}
