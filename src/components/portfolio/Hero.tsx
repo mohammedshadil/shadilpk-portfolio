@@ -15,7 +15,7 @@ export function Hero() {
       <ParticleField className="absolute inset-0" />
 
       {/* Floating data chips */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
         <FloatingChip className="top-[22%] right-[8%]" delay="0s" label="SUM(Revenue)" />
         <FloatingChip className="bottom-[22%] right-[16%]" delay="-2s" label="SELECT * FROM insights" />
         <FloatingChip className="top-[14%] right-[34%] hidden xl:flex" delay="-4s" label="df.describe()" />
@@ -23,7 +23,7 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-6xl">
         <div className="max-w-3xl">
-          <p className="reveal is-visible glass mb-8 inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-xs text-muted-foreground">
+          <p className="reveal is-visible glass mb-8 inline-flex items-center gap-2 rounded-2xl px-4 py-1.5 font-mono text-[11px] text-muted-foreground sm:rounded-full sm:text-xs">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan opacity-70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan" />
@@ -31,7 +31,7 @@ export function Hero() {
             Open to opportunities · {profile.status} {profile.title}
           </p>
 
-          <h1 className="font-display text-5xl leading-[0.95] font-extrabold tracking-tight text-balance sm:text-7xl lg:text-8xl">
+          <h1 className="font-display text-[clamp(2.1rem,10.5vw,3rem)] leading-[0.95] font-extrabold tracking-tight text-balance sm:text-7xl lg:text-[5.25rem] xl:text-8xl">
             Hi, I'm <br className="hidden sm:block" />
             <span className="text-gradient">Mohammed Shadil PK</span>
           </h1>

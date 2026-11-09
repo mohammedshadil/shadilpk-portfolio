@@ -20,7 +20,7 @@ export function Skills() {
           description="The tools and techniques I use to clean, analyze, model and visualize data."
         />
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {skillGroups.map((g, i) => {
             const Icon = icons[g.icon];
             return (

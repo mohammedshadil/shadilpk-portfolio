@@ -15,12 +15,15 @@ export function About() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="About" title={<>A Little <span className="text-gradient">About Me</span></>} />
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           {/* Profile card */}
           <Reveal className="glass gradient-border relative overflow-hidden rounded-3xl p-8 shadow-card">
             <div className="flex items-center gap-5">
               <div className="relative grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-brand">
-                <span className="font-display text-base font-extrabold text-primary-foreground">MSPK</span>
+                <span className="font-display flex flex-col items-center text-xl leading-[0.9] font-extrabold text-primary-foreground">
+                  <span>MS</span>
+                  <span>PK</span>
+                </span>
                 <span className="absolute -inset-1 -z-10 rounded-2xl bg-brand opacity-50 blur-lg" />
               </div>
               <div>

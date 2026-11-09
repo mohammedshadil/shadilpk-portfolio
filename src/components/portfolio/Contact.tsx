@@ -87,7 +87,7 @@ export function Contact() {
           description="Have an opportunity, project, or idea? I'd love to connect and discuss how data can create meaningful impact."
         />
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="space-y-4">
             {channels.map(({ label, value, href, icon: Icon }, i) => (
               <Reveal key={label} delay={i * 80}>
@@ -115,7 +115,7 @@ export function Contact() {
               noValidate
               className="glass gradient-border space-y-5 rounded-3xl p-6 sm:p-8"
             >
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field name="name" label="Name" placeholder="Your name" error={errors.name} autoComplete="name" />
                 <Field name="email" label="Email" type="email" placeholder="you@company.com" error={errors.email} autoComplete="email" />
               </div>
