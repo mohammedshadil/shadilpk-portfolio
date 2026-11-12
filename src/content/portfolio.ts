@@ -44,6 +44,14 @@ export const contact = {
   web3formsAccessKey: "",
 };
 
+export const footer = {
+  tagline: "Turning raw data into clear, actionable insights.",
+  ctaTitle: "Have a dataset with a story to tell?",
+  ctaText: "Let's turn it into something people can act on.",
+  credit: "Designed & built with care",
+  loaderCaption: "Loading insights",
+};
+
 export type SkillGroup = {
   title: string;
   icon: "chart" | "code" | "analysis" | "design";

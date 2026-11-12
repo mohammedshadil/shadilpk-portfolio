@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/content/portfolio";
 import { useActiveSection } from "@/hooks/use-portfolio";
 import { cn } from "@/lib/utils";
+import { BrandMark, Logo } from "./Brand";
 
 const ids = navLinks.map((l) => l.id);
 
@@ -36,11 +37,10 @@ export function Navbar() {
       >
         <a
           href="#home"
-          className="font-display text-2xl font-extrabold tracking-tight"
-          aria-label="Back to top"
+          aria-label={`${profile.name} — back to top`}
+          className="rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
-          {profile.logo.replace(".", "")}
-          <span className="text-cyan">.</span>
+          <Logo wordmarkClassName="text-xl sm:text-2xl" />
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -91,6 +91,9 @@ export function Navbar() {
         )}
       >
         <ul className="flex h-full flex-col items-center justify-center gap-2">
+          <li className={cn("mb-6 transition-all duration-500", open ? "scale-100 opacity-100" : "scale-75 opacity-0")}>
+            <BrandMark size="lg" />
+          </li>
           {navLinks.map((l, i) => (
             <li
               key={l.id}
