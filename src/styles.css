@@ -88,6 +88,7 @@
   --ring: oklch(0.83 0.14 205);
   --glass: oklch(0.24 0.04 266 / 42%);
   --glass-border: oklch(1 0 0 / 10%);
+  --grid-line: oklch(1 0 0 / 4%);
 
   --gradient-brand: linear-gradient(120deg, var(--cyan), var(--electric) 45%, var(--violet));
   --gradient-text: linear-gradient(100deg, var(--cyan) 0%, var(--electric) 50%, var(--violet) 100%);
@@ -111,6 +112,43 @@
   --sidebar-ring: oklch(0.83 0.14 205);
 }
 
+html.light {
+  --background: oklch(0.975 0.008 250);
+  --background-deep: oklch(0.94 0.012 250);
+  --foreground: oklch(0.2 0.04 266);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.04 266);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.04 266);
+  --electric: oklch(0.55 0.22 260);
+  --cyan: oklch(0.6 0.13 218);
+  --violet: oklch(0.55 0.24 298);
+  --primary: oklch(0.55 0.22 260);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.93 0.015 255);
+  --secondary-foreground: oklch(0.2 0.04 266);
+  --muted: oklch(0.93 0.015 255);
+  --muted-foreground: oklch(0.45 0.03 260);
+  --accent: oklch(0.92 0.03 255);
+  --accent-foreground: oklch(0.2 0.04 266);
+  --border: oklch(0.2 0.04 266 / 11%);
+  --input: oklch(0.2 0.04 266 / 15%);
+  --ring: oklch(0.55 0.22 260);
+  --glass: oklch(1 0 0 / 60%);
+  --glass-border: oklch(0.2 0.04 266 / 10%);
+  --grid-line: oklch(0.2 0.04 266 / 5%);
+  --gradient-card: linear-gradient(160deg, oklch(1 0 0 / 80%), oklch(0.97 0.012 250 / 60%));
+  --shadow-glow: 0 0 0 1px oklch(0.55 0.22 260 / 15%), 0 20px 50px -24px oklch(0.55 0.22 260 / 45%);
+  --shadow-glow-violet: 0 20px 60px -25px oklch(0.55 0.24 298 / 45%);
+  --shadow-card: 0 30px 60px -30px oklch(0.3 0.05 266 / 25%);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.2 0.04 266);
+  --sidebar-accent: oklch(0.92 0.03 255);
+  --sidebar-accent-foreground: oklch(0.2 0.04 266);
+  --sidebar-border: oklch(0.2 0.04 266 / 11%);
+  color-scheme: light;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -120,6 +158,22 @@
     scroll-behavior: smooth;
     color-scheme: dark;
     overflow-x: clip;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition:
+      background-color 0.5s ease,
+      border-color 0.5s ease,
+      color 0.5s ease,
+      fill 0.5s ease,
+      box-shadow 0.5s ease !important;
   }
 
   body {
@@ -202,8 +256,8 @@
 
 @utility grid-overlay {
   background-image:
-    linear-gradient(oklch(1 0 0 / 4%) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(1 0 0 / 4%) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
@@ -418,4 +472,60 @@
   opacity: 1;
   transform: none;
   color: var(--cyan);
+}
+
+/* Loader logo motion */
+@keyframes letter-wave {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-10px) scale(1.06);
+  }
+  50% {
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes dot-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.8);
+    filter: drop-shadow(0 0 10px var(--cyan));
+  }
+}
+@keyframes shine {
+  0% {
+    transform: translateX(0) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(520%) skewX(-12deg);
+  }
+}
+@keyframes underline-grow {
+  0% {
+    transform: scaleX(0);
+  }
+  60% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+.animate-letter-wave {
+  animation: letter-wave 1.4s ease-in-out infinite;
+}
+.animate-dot-pop {
+  animation: dot-pop 1.4s ease-in-out 0.9s infinite;
+}
+.animate-shine {
+  animation: shine 1.6s cubic-bezier(0.6, 0, 0.2, 1) 0.6s infinite;
+}
+.animate-underline-grow {
+  transform: scaleX(0);
+  animation: underline-grow 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.5s forwards;
 }

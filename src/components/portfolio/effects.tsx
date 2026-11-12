@@ -187,7 +187,6 @@ export function CustomCursor() {
         ref={ring}
         aria-hidden
         className="pointer-events-none fixed top-0 left-0 z-[100] h-8 w-8 rounded-full border border-cyan/70 transition-[opacity,scale] duration-200"
-        style={{ mixBlendMode: "screen" }}
       />
       <div
         ref={dot}
@@ -207,7 +206,7 @@ export function Loader() {
   const [pct, setPct] = useState(0);
 
   useEffect(() => {
-    const duration = 1600;
+    const duration = 1900;
     const t0 = performance.now();
     let raf = 0;
     const tick = (now: number) => {
@@ -217,8 +216,8 @@ export function Loader() {
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    const t1 = setTimeout(() => setHidden(true), 1900);
-    const t2 = setTimeout(() => setGone(true), 2600);
+    const t1 = setTimeout(() => setHidden(true), 2300);
+    const t2 = setTimeout(() => setGone(true), 3000);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(t1);
@@ -276,20 +275,29 @@ export function Loader() {
         </div>
       </div>
 
-      <p className="font-display relative flex overflow-hidden text-4xl font-extrabold tracking-tight sm:text-5xl">
-        {"MSPK".split("").map((ch, i) => (
-          <span
-            key={i}
-            className="animate-letter-rise inline-block"
-            style={{ animationDelay: `${0.15 + i * 0.1}s` }}
-          >
-            {ch}
+      <div className="relative">
+        <p className="font-display relative flex overflow-hidden px-2 py-3 text-5xl font-extrabold tracking-tight sm:text-6xl">
+          {"MSPK".split("").map((ch, i) => (
+            <span
+              key={i}
+              className="animate-letter-rise inline-block"
+              style={{ animationDelay: `${0.15 + i * 0.12}s` }}
+            >
+              <span
+                className="animate-letter-wave text-gradient inline-block"
+                style={{ animationDelay: `${0.9 + i * 0.14}s` }}
+              >
+                {ch}
+              </span>
+            </span>
+          ))}
+          <span className="animate-letter-rise inline-block" style={{ animationDelay: "0.7s" }}>
+            <span className="animate-dot-pop inline-block text-cyan">.</span>
           </span>
-        ))}
-        <span className="animate-letter-rise inline-block text-cyan" style={{ animationDelay: "0.6s" }}>
-          .
-        </span>
-      </p>
+          <span className="animate-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-foreground/25 to-transparent" />
+        </p>
+        <span className="animate-underline-grow absolute right-2 bottom-1 left-2 h-[3px] origin-left rounded-full bg-brand shadow-glow" />
+      </div>
 
       <div className="relative flex w-56 flex-col items-center gap-3">
         <div className="h-1 w-full overflow-hidden rounded-full bg-border">

@@ -35,3 +35,4 @@ use the editor.
 - The site is a single scrolling page (`src/routes/index.tsx`) with section ids matching `navLinks`; the nav highlights the active section by scroll position — because the owner asked for smooth-scroll one-page navigation.
 - Contact form posts to Web3Forms when an access key is set in the content file, otherwise falls back to a prefilled mailto link — keeps the site free-hosting friendly with no backend.
 - Resume download serves `public/resume.pdf`; replace the file, keep the name.
+- Theme: dark is the default (`:root`); light mode is `html.light` token overrides in `src/styles.css`, toggled via `src/hooks/use-theme.ts` and applied pre-paint by an inline head script in `__root.tsx` — avoids a flash of the wrong theme. Components must use tokens so both themes work.
