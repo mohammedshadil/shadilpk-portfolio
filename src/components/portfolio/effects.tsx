@@ -198,43 +198,110 @@ export function CustomCursor() {
   );
 }
 
+const loaderSteps = ["Loading datasets", "Cleaning data", "Building dashboards", "Ready"];
+
+/** Data-themed intro screen: drawing ring, live bars, counter and staggered MSPK. */
 export function Loader() {
   const [hidden, setHidden] = useState(false);
   const [gone, setGone] = useState(false);
+  const [pct, setPct] = useState(0);
+
   useEffect(() => {
-    const t1 = setTimeout(() => setHidden(true), 1100);
-    const t2 = setTimeout(() => setGone(true), 1800);
+    const duration = 1600;
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - t0) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setPct(Math.round(eased * 100));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    const t1 = setTimeout(() => setHidden(true), 1900);
+    const t2 = setTimeout(() => setGone(true), 2600);
     return () => {
+      cancelAnimationFrame(raf);
       clearTimeout(t1);
       clearTimeout(t2);
     };
   }, []);
+
   if (gone) return null;
+  const step = loaderSteps[Math.min(loaderSteps.length - 1, Math.floor(pct / 34))];
+
   return (
     <div
       aria-hidden
       className={cn(
-        "fixed inset-0 z-[200] flex flex-col items-center justify-center gap-6 bg-background transition-opacity duration-700",
-        hidden && "pointer-events-none opacity-0",
+        "fixed inset-0 z-[200] flex flex-col items-center justify-center gap-8 overflow-hidden bg-background transition-all duration-700",
+        hidden && "pointer-events-none scale-105 opacity-0",
       )}
     >
-      <div className="flex items-end gap-1.5">
-        {[0.5, 0.8, 0.6, 1, 0.75].map((h, i) => (
+      <div className="grid-overlay absolute inset-0 opacity-60" />
+      <div className="absolute h-[28rem] w-[28rem] rounded-full bg-electric/15 blur-[110px]" />
+
+      <div className="relative grid h-40 w-40 place-items-center">
+        <span className="animate-pulse-ring absolute inset-4 rounded-full border border-cyan/40" />
+        <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-90">
+          <defs>
+            <linearGradient id="loader-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="var(--cyan)" />
+              <stop offset="50%" stopColor="var(--electric)" />
+              <stop offset="100%" stopColor="var(--violet)" />
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="46" fill="none" stroke="var(--border)" strokeWidth="2" />
+          <circle
+            cx="50"
+            cy="50"
+            r="46"
+            fill="none"
+            stroke="url(#loader-grad)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            className="animate-ring-draw"
+          />
+        </svg>
+        <div className="animate-orbit absolute inset-0">
+          <span className="absolute top-0 left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan shadow-glow" />
+        </div>
+        <div className="flex h-14 items-end gap-1.5">
+          {[0.45, 0.8, 0.6, 1, 0.7].map((h, i) => (
+            <span
+              key={i}
+              className="animate-bar w-2 rounded-full bg-brand"
+              style={{ height: `${h * 56}px`, animationDelay: `${i * 0.12}s`, animationDuration: "1s" }}
+            />
+          ))}
+        </div>
+      </div>
+
+      <p className="font-display relative flex overflow-hidden text-4xl font-extrabold tracking-tight sm:text-5xl">
+        {"MSPK".split("").map((ch, i) => (
           <span
             key={i}
-            className="animate-bar w-2 rounded-full bg-brand"
-            style={{ height: `${h * 44}px`, animationDelay: `${i * 0.15}s`, animationDuration: "1.1s" }}
-          />
+            className="animate-letter-rise inline-block"
+            style={{ animationDelay: `${0.15 + i * 0.1}s` }}
+          >
+            {ch}
+          </span>
         ))}
-      </div>
-      <p className="font-display text-3xl font-extrabold tracking-tight">
-        MSPK<span className="text-cyan">.</span>
+        <span className="animate-letter-rise inline-block text-cyan" style={{ animationDelay: "0.6s" }}>
+          .
+        </span>
       </p>
-      <div className="h-px w-40 overflow-hidden bg-border">
-        <div
-          className="h-full origin-left bg-brand"
-          style={{ animation: "loader-bar 1s cubic-bezier(.6,0,.2,1) forwards" }}
-        />
+
+      <div className="relative flex w-56 flex-col items-center gap-3">
+        <div className="h-1 w-full overflow-hidden rounded-full bg-border">
+          <div
+            className="h-full rounded-full bg-brand shadow-glow"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+        <div className="flex w-full justify-between font-mono text-[11px] tracking-widest text-muted-foreground uppercase">
+          <span>{step}…</span>
+          <span className="text-cyan tabular-nums">{pct}%</span>
+        </div>
       </div>
     </div>
   );

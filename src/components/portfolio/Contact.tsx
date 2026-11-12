@@ -1,10 +1,10 @@
 import { useState, type FormEvent } from "react";
-import { Download, FileText, Github, Linkedin, Loader2, Mail, Send } from "lucide-react";
+import { ArrowUpRight, Download, Eye, FileText, Github, Linkedin, Loader2, Mail, Send } from "lucide-react";
 import { toast } from "sonner";
 import { contact, navLinks, profile } from "@/content/portfolio";
 import { buildMailto, contactSchema, sendViaWeb3Forms, type ContactInput } from "@/lib/contact";
 import { cn } from "@/lib/utils";
-import { btnPrimary, Reveal, SectionHeading, SocialLinks } from "./primitives";
+import { btnGhost, btnPrimary, Reveal, SectionHeading, SocialLinks } from "./primitives";
 
 export function ResumeCTA() {
   return (
@@ -22,10 +22,21 @@ export function ResumeCTA() {
           <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
             Explore my technical skills, projects, education, and journey in Data Analytics.
           </p>
-          <a href={profile.resumeUrl} download className={cn(btnPrimary, "mt-10")}>
-            <Download className="h-4 w-4" />
-            Download Resume
-          </a>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(btnGhost, "w-full sm:w-auto")}
+            >
+              <Eye className="h-4 w-4" />
+              View My Resume
+            </a>
+            <a href={profile.resumeUrl} download className={cn(btnPrimary, "w-full sm:w-auto")}>
+              <Download className="h-4 w-4" />
+              Download Resume
+            </a>
+          </div>
         </div>
       </Reveal>
     </section>
@@ -183,11 +194,16 @@ export function Footer() {
             <SocialLinks className="mt-6" />
           </div>
           <nav aria-label="Footer">
+            <p className="mb-4 font-mono text-xs tracking-[0.25em] text-cyan uppercase">Navigate</p>
             <ul className="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-3">
-              {navLinks.map((l) => (
+              {navLinks.map((l, i) => (
                 <li key={l.id}>
-                  <a href={`#${l.id}`} className="text-sm text-muted-foreground transition-colors hover:text-cyan">
+                  <a href={`#${l.id}`} className="footer-link group text-sm text-muted-foreground">
+                    <span className="footer-link-index font-mono text-[10px] text-muted-foreground/60">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     {l.label}
+                    <ArrowUpRight className="footer-link-arrow h-3.5 w-3.5" />
                   </a>
                 </li>
               ))}
