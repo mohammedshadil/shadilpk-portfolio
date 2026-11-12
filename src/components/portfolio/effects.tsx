@@ -165,8 +165,8 @@ export function CustomCursor() {
       rx += (x - rx) * 0.18;
       ry += (y - ry) * 0.18;
       if (ring.current) {
-        const s = hover ? 1.8 : 1;
-        ring.current.style.transform = `translate3d(${rx - 16}px, ${ry - 16}px, 0) scale(${s})`;
+        const s = hover ? 1.45 : 1;
+        ring.current.style.transform = `translate3d(${rx - 10}px, ${ry - 10}px, 0) scale(${s})`;
         ring.current.style.opacity = hover ? "0.9" : "0.55";
       }
       if (dot.current) dot.current.style.transform = `translate3d(${x - 3}px, ${y - 3}px, 0)`;
@@ -186,7 +186,7 @@ export function CustomCursor() {
       <div
         ref={ring}
         aria-hidden
-        className="pointer-events-none fixed top-0 left-0 z-[100] h-8 w-8 rounded-full border border-cyan/70 transition-[opacity,scale] duration-200"
+        className="pointer-events-none fixed top-0 left-0 z-[100] h-5 w-5 rounded-full border border-cyan/70 transition-[opacity,scale] duration-200"
       />
       <div
         ref={dot}
