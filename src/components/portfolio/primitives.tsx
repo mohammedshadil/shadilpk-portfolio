@@ -79,9 +79,16 @@ export function SocialLinks({ className }: { className?: string }) {
             target={href.startsWith("http") ? "_blank" : undefined}
             rel="noreferrer"
             aria-label={label}
-            className="glass grid h-11 w-11 place-items-center rounded-full text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-cyan/50 hover:text-cyan hover:shadow-glow"
+            className="glass group relative grid h-11 w-11 place-items-center rounded-full text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-cyan/50 hover:text-cyan hover:shadow-glow focus-visible:-translate-y-1 focus-visible:border-cyan/50 focus-visible:text-cyan"
           >
             <Icon className="h-[18px] w-[18px]" />
+            <span
+              aria-hidden="true"
+              className="glass pointer-events-none absolute bottom-full left-1/2 z-20 mb-2.5 -translate-x-1/2 translate-y-1.5 rounded-full px-3 py-1 font-mono text-[10px] tracking-[0.15em] whitespace-nowrap text-foreground uppercase opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+            >
+              {label}
+              <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 border-r border-b border-border bg-card" />
+            </span>
           </a>
         </li>
       ))}
