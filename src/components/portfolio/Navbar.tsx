@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/content/portfolio";
 import { useActiveSection } from "@/hooks/use-portfolio";
 import { cn } from "@/lib/utils";
@@ -51,7 +51,7 @@ export function Navbar() {
                 href={`#${l.id}`}
                 aria-current={active === l.id ? "true" : undefined}
                 className={cn(
-                  "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                  "nav-link text-sm font-medium transition-colors",
                   active === l.id
                     ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground",
@@ -108,11 +108,18 @@ export function Navbar() {
                 href={`#${l.id}`}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "font-display block px-6 py-2 text-3xl font-bold",
-                  active === l.id ? "text-gradient" : "text-muted-foreground",
+                  "menu-link font-display text-3xl font-bold sm:text-4xl",
+                  active === l.id
+                    ? "text-gradient"
+                    : "menu-link-idle text-muted-foreground",
                 )}
               >
-                {l.label}
+                <span className="menu-link-sheen" aria-hidden="true" />
+                <span className="menu-link-index font-mono text-xs font-medium text-muted-foreground/60">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span>{l.label}</span>
+                <ArrowUpRight className="menu-link-arrow h-5 w-5" aria-hidden="true" />
               </a>
             </li>
           ))}

@@ -529,3 +529,141 @@ html.light {
   transform: scaleX(0);
   animation: underline-grow 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.5s forwards;
 }
+
+/* ── Top-nav link hover ───────────────────────────────── */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.3s ease;
+}
+.nav-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--gradient-brand);
+  opacity: 0;
+  transform: scale(0.72);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.3rem;
+  z-index: -1;
+  height: 2px;
+  width: 0;
+  border-radius: 999px;
+  background: var(--gradient-brand);
+  transform: translateX(-50%);
+  transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nav-link:hover,
+.nav-link:focus-visible {
+  transform: translateY(-2px);
+}
+.nav-link:hover::before,
+.nav-link:focus-visible::before {
+  opacity: 0.16;
+  transform: scale(1);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 58%;
+}
+
+/* ── Mobile menu link hover ───────────────────────────── */
+.menu-link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding: 0.45rem 1rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.3s ease;
+}
+.menu-link::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  bottom: 0.2rem;
+  height: 3px;
+  width: 0;
+  border-radius: 999px;
+  background: var(--gradient-brand);
+  box-shadow: 0 0 14px oklch(0.83 0.14 205 / 55%);
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.menu-link:hover::after,
+.menu-link:focus-visible::after {
+  width: calc(100% - 2rem);
+}
+.menu-link:hover,
+.menu-link:focus-visible {
+  transform: translateX(12px);
+}
+.menu-link-idle:hover,
+.menu-link-idle:focus-visible {
+  color: var(--foreground);
+}
+.menu-link .menu-link-index {
+  transition:
+    color 0.3s ease,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.menu-link:hover .menu-link-index,
+.menu-link:focus-visible .menu-link-index {
+  color: var(--cyan);
+  transform: translateY(-5px);
+}
+.menu-link .menu-link-arrow {
+  opacity: 0;
+  transform: translate(-10px, 8px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.menu-link:hover .menu-link-arrow,
+.menu-link:focus-visible .menu-link-arrow {
+  opacity: 1;
+  transform: none;
+  color: var(--cyan);
+}
+.menu-link .menu-link-sheen {
+  position: absolute;
+  inset: -20% -10%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    oklch(0.83 0.14 205 / 30%) 50%,
+    transparent 62%
+  );
+  transform: translateX(-130%) skewX(-12deg);
+}
+.menu-link:hover .menu-link-sheen,
+.menu-link:focus-visible .menu-link-sheen {
+  opacity: 1;
+  animation: menu-sheen 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+}
+@keyframes menu-sheen {
+  0% {
+    transform: translateX(-130%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(130%) skewX(-12deg);
+  }
+}
