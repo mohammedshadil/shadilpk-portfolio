@@ -453,13 +453,6 @@ html.light {
   transform: scaleX(1);
   transform-origin: left;
 }
-.footer-link .footer-link-index {
-  transition: color 0.3s ease;
-}
-.footer-link:hover .footer-link-index,
-.footer-link:focus-visible .footer-link-index {
-  color: var(--cyan);
-}
 .footer-link .footer-link-arrow {
   opacity: 0;
   transform: translate(-6px, 6px);
@@ -617,16 +610,6 @@ html.light {
 .menu-link-idle:hover,
 .menu-link-idle:focus-visible {
   color: var(--foreground);
-}
-.menu-link .menu-link-index {
-  transition:
-    color 0.3s ease,
-    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.menu-link:hover .menu-link-index,
-.menu-link:focus-visible .menu-link-index {
-  color: var(--cyan);
-  transform: translateY(-5px);
 }
 .menu-link .menu-link-arrow {
   opacity: 0;

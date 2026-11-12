@@ -196,12 +196,9 @@ export function Footer() {
           <nav aria-label="Footer">
             <p className="mb-4 font-mono text-xs tracking-[0.25em] text-cyan uppercase">Navigate</p>
             <ul className="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-3">
-              {navLinks.map((l, i) => (
+              {navLinks.map((l) => (
                 <li key={l.id}>
                   <a href={`#${l.id}`} className="footer-link group text-sm text-muted-foreground">
-                    <span className="footer-link-index font-mono text-[10px] text-muted-foreground/60">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     {l.label}
                     <ArrowUpRight className="footer-link-arrow h-3.5 w-3.5" />
                   </a>

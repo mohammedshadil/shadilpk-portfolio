@@ -115,9 +115,6 @@ export function Navbar() {
                 )}
               >
                 <span className="menu-link-sheen" aria-hidden="true" />
-                <span className="menu-link-index font-mono text-xs font-medium text-muted-foreground/60">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <span>{l.label}</span>
                 <ArrowUpRight className="menu-link-arrow h-5 w-5" aria-hidden="true" />
               </a>
