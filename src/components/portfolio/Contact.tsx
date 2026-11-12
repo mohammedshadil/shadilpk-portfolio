@@ -1,11 +1,10 @@
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Download, FileText, Github, Linkedin, Loader2, Mail, Send } from "lucide-react";
+import { Download, FileText, Github, Linkedin, Loader2, Mail, Send } from "lucide-react";
 import { toast } from "sonner";
-import { contact, footer, navLinks, profile } from "@/content/portfolio";
+import { contact, navLinks, profile } from "@/content/portfolio";
 import { buildMailto, contactSchema, sendViaWeb3Forms, type ContactInput } from "@/lib/contact";
 import { cn } from "@/lib/utils";
-import { btnGhost, btnPrimary, Reveal, SectionHeading, socials } from "./primitives";
-import { Logo } from "./Brand";
+import { btnPrimary, Reveal, SectionHeading, SocialLinks } from "./primitives";
 
 export function ResumeCTA() {
   return (
@@ -171,98 +170,32 @@ function Field({
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden px-4 pt-10 pb-8 sm:px-6">
+    <footer className="relative border-t border-border px-4 pt-16 pb-10 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        {/* CTA strip */}
-        <Reveal className="glass gradient-border relative flex flex-col items-start gap-6 overflow-hidden rounded-3xl p-6 sm:p-10 md:flex-row md:items-center md:justify-between">
-          <span className="absolute inset-0 -z-10 bg-brand opacity-[0.08]" />
+        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div>
-            <h2 className="font-display text-2xl font-bold text-balance sm:text-3xl">{footer.ctaTitle}</h2>
-            <p className="mt-2 text-muted-foreground">{footer.ctaText}</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a href="#contact" className={btnPrimary}>
-              Get in touch
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <a href="#home" className="font-display text-3xl font-extrabold">
+              {profile.logo}
             </a>
-            <a href={profile.resumeUrl} download className={btnGhost}>
-              <Download className="h-4 w-4" />
-              Resume
-            </a>
-          </div>
-        </Reveal>
-
-        <div className="mt-16 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,4fr)]">
-          {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <a href="#home" aria-label={`${profile.name} — back to top`} className="inline-block">
-              <Logo size="md" wordmarkClassName="text-3xl" />
-            </a>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              {profile.name} · {profile.title}. {footer.tagline}
+            <p className="mt-3 max-w-xs text-sm text-muted-foreground">
+              Designed & Built by {profile.name}
             </p>
-            <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-cyan/10 px-3 py-1 font-mono text-[11px] tracking-wider text-cyan uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
-              {profile.status} {profile.title}
-            </span>
+            <SocialLinks className="mt-6" />
           </div>
-
-          {/* Navigate */}
           <nav aria-label="Footer">
-            <p className="mb-5 font-mono text-xs tracking-[0.25em] text-cyan uppercase">Navigate</p>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
+            <ul className="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-3">
               {navLinks.map((l) => (
                 <li key={l.id}>
-                  <a
-                    href={`#${l.id}`}
-                    className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    <span className="h-px w-0 bg-brand transition-all duration-300 group-hover:w-3" />
+                  <a href={`#${l.id}`} className="text-sm text-muted-foreground transition-colors hover:text-cyan">
                     {l.label}
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
-
-          {/* Connect */}
-          <div>
-            <p className="mb-5 font-mono text-xs tracking-[0.25em] text-cyan uppercase">Connect</p>
-            <ul className="space-y-3">
-              {socials.map(({ label, handle, href, icon: Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target={href.startsWith("http") ? "_blank" : undefined}
-                    rel="noreferrer"
-                    className="glass group flex items-center gap-3 rounded-2xl p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/40 hover:shadow-glow"
-                  >
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent transition-colors group-hover:bg-brand">
-                      <Icon className="h-4 w-4 text-cyan transition-colors group-hover:text-primary-foreground" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">{label}</span>
-                      <span className="block truncate text-sm font-medium">{handle}</span>
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
-
-        {/* Watermark */}
-        <div aria-hidden className="pointer-events-none mt-16 select-none text-center">
-          <span className="text-outline font-display block text-[18vw] leading-[0.8] font-extrabold tracking-tighter lg:text-[15rem]">
-            {profile.logo.replace(".", "")}
-            <span className="text-cyan/40">.</span>
-          </span>
-        </div>
-
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 pb-16 text-xs text-muted-foreground sm:flex-row sm:pr-20 sm:pb-0">
-          <p>© 2026 {profile.name}. All Rights Reserved.</p>
-          <p className="font-mono tracking-wider">{footer.credit}</p>
+        <div className="mt-14 border-t border-border pt-6 text-center text-xs text-muted-foreground">
+          © 2026 {profile.name}. All Rights Reserved.
         </div>
       </div>
     </footer>

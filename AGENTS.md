@@ -35,4 +35,3 @@ use the editor.
 - The site is a single scrolling page (`src/routes/index.tsx`) with section ids matching `navLinks`; the nav highlights the active section by scroll position — because the owner asked for smooth-scroll one-page navigation.
 - Contact form posts to Web3Forms when an access key is set in the content file, otherwise falls back to a prefilled mailto link — keeps the site free-hosting friendly with no backend.
 - Resume download serves `public/resume.pdf`; replace the file, keep the name.
-- The MSPK identity (monogram tile, wordmark, logo lockup) lives in `src/components/portfolio/Brand.tsx` and is reused by the nav, footer, About card and loader; `public/favicon.svg` mirrors it — so the brand stays consistent from one source.

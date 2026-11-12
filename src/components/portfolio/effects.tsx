@@ -1,8 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { footer, profile } from "@/content/portfolio";
-import { BrandMark } from "./Brand";
 
 /** Data-inspired particle network drawn on a canvas. Lightweight and pauses offscreen. */
 export function ParticleField({ className }: { className?: string }) {
@@ -203,22 +201,10 @@ export function CustomCursor() {
 export function Loader() {
   const [hidden, setHidden] = useState(false);
   const [gone, setGone] = useState(false);
-  const [pct, setPct] = useState(0);
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const total = reduce ? 300 : 1600;
-    const start = performance.now();
-    let raf = 0;
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / total);
-      setPct(Math.round((1 - Math.pow(1 - t, 3)) * 100));
-      if (t < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    const t1 = setTimeout(() => setHidden(true), total + 350);
-    const t2 = setTimeout(() => setGone(true), total + 1150);
+    const t1 = setTimeout(() => setHidden(true), 1100);
+    const t2 = setTimeout(() => setGone(true), 1800);
     return () => {
-      cancelAnimationFrame(raf);
       clearTimeout(t1);
       clearTimeout(t2);
     };
@@ -228,37 +214,27 @@ export function Loader() {
     <div
       aria-hidden
       className={cn(
-        "fixed inset-0 z-[200] grid place-items-center overflow-hidden bg-background transition-[opacity,filter] duration-700",
-        hidden && "pointer-events-none opacity-0 blur-sm",
+        "fixed inset-0 z-[200] flex flex-col items-center justify-center gap-6 bg-background transition-opacity duration-700",
+        hidden && "pointer-events-none opacity-0",
       )}
     >
-      <div className="grid-overlay absolute inset-0 opacity-60" />
-      <div
-        className={cn(
-          "relative flex flex-col items-center gap-8 transition-transform duration-700",
-          hidden && "scale-110",
-        )}
-      >
-        <div className="relative grid place-items-center">
-          <span className="animate-spin-slow absolute h-52 w-52 rounded-full border border-dashed border-cyan/25 sm:h-60 sm:w-60" />
+      <div className="flex items-end gap-1.5">
+        {[0.5, 0.8, 0.6, 1, 0.75].map((h, i) => (
           <span
-            className="animate-spin-slow absolute h-40 w-40 rounded-full border border-violet/30 sm:h-48 sm:w-48"
-            style={{ animationDirection: "reverse", animationDuration: "14s" }}
+            key={i}
+            className="animate-bar w-2 rounded-full bg-brand"
+            style={{ height: `${h * 44}px`, animationDelay: `${i * 0.15}s`, animationDuration: "1.1s" }}
           />
-          <span className="absolute h-32 w-32 rounded-full bg-brand opacity-25 blur-3xl" />
-          <BrandMark size="xl" animate />
-        </div>
-        <div className="flex flex-col items-center gap-3">
-          <p className="brand-fade font-display text-sm tracking-[0.3em] text-muted-foreground uppercase" style={{ "--d": "700ms" } as CSSProperties}>
-            {profile.name}
-          </p>
-          <div className="h-px w-48 overflow-hidden rounded-full bg-border">
-            <div className="h-full origin-left bg-brand" style={{ transform: `scaleX(${pct / 100})` }} />
-          </div>
-          <p className="font-mono text-[11px] tracking-widest text-cyan uppercase tabular-nums">
-            {footer.loaderCaption} · {String(pct).padStart(3, "0")}%
-          </p>
-        </div>
+        ))}
+      </div>
+      <p className="font-display text-3xl font-extrabold tracking-tight">
+        MSPK<span className="text-cyan">.</span>
+      </p>
+      <div className="h-px w-40 overflow-hidden bg-border">
+        <div
+          className="h-full origin-left bg-brand"
+          style={{ animation: "loader-bar 1s cubic-bezier(.6,0,.2,1) forwards" }}
+        />
       </div>
     </div>
   );

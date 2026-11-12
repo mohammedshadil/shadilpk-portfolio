@@ -1,7 +1,6 @@
 import { BrainCircuit, FolderKanban, Heart, Layers } from "lucide-react";
 import { profile } from "@/content/portfolio";
 import { Reveal, SectionHeading } from "./primitives";
-import { BrandMark } from "./Brand";
 
 const stats = [
   { value: "03", label: "Featured Projects", icon: FolderKanban },
@@ -20,9 +19,12 @@ export function About() {
           {/* Profile card */}
           <Reveal className="glass gradient-border relative overflow-hidden rounded-3xl p-8 shadow-card">
             <div className="flex items-center gap-5">
-              <div className="relative shrink-0">
-                <BrandMark size="lg" />
-                <span className="absolute -inset-2 -z-10 rounded-3xl bg-brand opacity-30 blur-xl" />
+              <div className="relative grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-brand">
+                <span className="font-display flex flex-col items-center text-xl leading-[0.9] font-extrabold text-primary-foreground">
+                  <span>MS</span>
+                  <span>PK</span>
+                </span>
+                <span className="absolute -inset-1 -z-10 rounded-2xl bg-brand opacity-50 blur-lg" />
               </div>
               <div>
                 <h3 className="font-display text-xl font-bold">{profile.name}</h3>

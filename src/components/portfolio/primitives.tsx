@@ -63,33 +63,26 @@ export const btnPrimary =
 export const btnGhost =
   "glass inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/50 hover:text-cyan focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
 
-const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-
 export const socials = [
-  { label: "LinkedIn", handle: strip(contact.linkedin), href: contact.linkedin, icon: Linkedin },
-  { label: "GitHub", handle: strip(contact.github), href: contact.github, icon: Github },
-  { label: "Email", handle: contact.email, href: `mailto:${contact.email}`, icon: Mail },
+  { label: "LinkedIn", href: contact.linkedin, icon: Linkedin },
+  { label: "GitHub", href: contact.github, icon: Github },
+  { label: "Email", href: `mailto:${contact.email}`, icon: Mail },
 ];
 
-/** Round icon buttons with a gradient fill and a label tooltip on hover/focus. */
 export function SocialLinks({ className }: { className?: string }) {
   return (
     <ul className={cn("flex items-center gap-3", className)}>
       {socials.map(({ label, href, icon: Icon }) => (
-        <li key={label} className="group/social relative">
+        <li key={label}>
           <a
             href={href}
             target={href.startsWith("http") ? "_blank" : undefined}
             rel="noreferrer"
             aria-label={label}
-            className="glass relative grid h-11 w-11 place-items-center overflow-hidden rounded-full text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:text-primary-foreground hover:shadow-glow focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="glass grid h-11 w-11 place-items-center rounded-full text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-cyan/50 hover:text-cyan hover:shadow-glow"
           >
-            <span className="absolute inset-0 scale-0 rounded-full bg-brand transition-transform duration-300 group-hover/social:scale-100" />
-            <Icon className="relative h-[18px] w-[18px]" />
+            <Icon className="h-[18px] w-[18px]" />
           </a>
-          <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 translate-y-1 rounded-md border border-border bg-popover px-2 py-1 font-mono text-[10px] tracking-wider whitespace-nowrap text-popover-foreground uppercase opacity-0 transition-all duration-200 group-hover/social:translate-y-0 group-hover/social:opacity-100 group-focus-within/social:translate-y-0 group-focus-within/social:opacity-100">
-            {label}
-          </span>
         </li>
       ))}
     </ul>
