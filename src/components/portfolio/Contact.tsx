@@ -185,7 +185,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div>
-            <a href="#home" className="font-display text-3xl font-extrabold">
+            <a href="#home" className="font-display text-gradient text-3xl font-extrabold">
               {profile.logo}
             </a>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">

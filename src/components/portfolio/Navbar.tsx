@@ -37,7 +37,7 @@ export function Navbar() {
       >
         <a
           href="#home"
-          className="font-display text-2xl font-extrabold tracking-tight"
+          className="font-display text-gradient text-2xl font-extrabold tracking-tight"
           aria-label="Back to top"
         >
           {profile.logo.replace(".", "")}
