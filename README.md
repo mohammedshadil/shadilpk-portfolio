@@ -49,12 +49,6 @@ This repository contains the source code for my personal portfolio website, show
 - Analyzed sales performance and business trends.
 - Created visual reports to support data-driven decision-making.
 
-### 3. MealMate
-**Category:** Web Development
-
-- Developed a project focused on meal planning and food-related solutions.
-- Designed an interactive user experience.
-
 ---
 
 ## 🌐 Portfolio Website
