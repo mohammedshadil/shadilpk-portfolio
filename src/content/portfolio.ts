@@ -10,8 +10,8 @@
  */
 
 import olistImg from "@/assets/project-olist.jpg";
-import mealmateImg from "@/assets/project-mealmate.jpg";
-import salesImg from "@/assets/project-sales.jpg";
+import hotelImg from "@/assets/project-hotel.jpg";
+import maintenanceImg from "@/assets/project-maintenance.jpg";
 
 export const profile = {
   name: "Mohammed Shadil PK",
@@ -135,7 +135,7 @@ export const projects: Project[] = [
     tools: ["Microsoft Excel", "Excel Dashboard"],
     description:
       "This project focuses on analyzing hotel reservation data using Microsoft Excel to understand booking patterns, customer behaviour, cancellation trends and booking value. An interactive Excel dashboard was developed to transform raw reservation data into meaningful business insights. The analysis helps identify factors affecting cancellations, understand customer preferences and support better hotel management decisions.",
-    image: mealmateImg,
+    image: hotelImg,
     imageAlt: "Preview of the hotel reservation analysis dashboard",
     liveUrl: "",
     githubUrl: "https://github.com/mohammedshadil/Excel-Project",
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     tools: ["Machine Learning", "Classification"],
     description:
       "This project focuses on predicting potential machine failures using Machine Learning classification algorithms. Using the AI4I 2020 Predictive Maintenance Dataset, the project analyzes machine operating conditions and sensor readings to identify whether a machine is likely to fail. The objective is to support proactive maintenance, reduce unexpected machine downtime, and minimize unnecessary maintenance costs.",
-    image: salesImg,
+    image: maintenanceImg,
     imageAlt: "Preview of the predictive maintenance machine learning project",
     liveUrl: "",
     githubUrl: "https://github.com/mohammedshadil/Machine-Learning-Project",
