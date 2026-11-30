@@ -160,6 +160,12 @@ export function CustomCursor() {
       y = e.clientY;
       const t = e.target as HTMLElement | null;
       hover = !!t?.closest("a, button, [role=button], input, textarea, label");
+      overForm = !!t?.closest("#contact form");
+    };
+    let overForm = false;
+    const typing = () => {
+      const a = document.activeElement;
+      return !!a?.closest("#contact form") && /^(INPUT|TEXTAREA)$/.test(a.tagName);
     };
     const loop = () => {
       rx += (x - rx) * 0.18;
@@ -167,8 +173,9 @@ export function CustomCursor() {
       if (ring.current) {
         const s = hover ? 1.45 : 1;
         ring.current.style.transform = `translate3d(${rx - 10}px, ${ry - 10}px, 0) scale(${s})`;
-        ring.current.style.opacity = hover ? "0.9" : "0.55";
+        ring.current.style.opacity = overForm || typing() ? "0" : hover ? "0.9" : "0.55";
       }
+      if (dot.current) dot.current.style.opacity = overForm || typing() ? "0" : "1";
       if (dot.current) dot.current.style.transform = `translate3d(${x - 3}px, ${y - 3}px, 0)`;
       raf = requestAnimationFrame(loop);
     };

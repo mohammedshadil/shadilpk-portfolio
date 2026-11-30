@@ -5,7 +5,6 @@ import { About } from "@/components/portfolio/About";
 import { Skills } from "@/components/portfolio/Skills";
 import { Projects } from "@/components/portfolio/Projects";
 import {
-  Certifications,
   Education,
   LearningThroughProjects,
 } from "@/components/portfolio/Journey";
@@ -53,7 +52,6 @@ function Index() {
         <Projects />
         <LearningThroughProjects />
         <Education />
-        <Certifications />
         <ResumeCTA />
         <Contact />
       </main>
