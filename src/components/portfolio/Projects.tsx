@@ -1,5 +1,5 @@
 import { useRef, type MouseEvent, type ReactNode } from "react";
-import { ArrowUpRight, Check, Github, LayoutDashboard } from "lucide-react";
+import { Check, Github, LayoutDashboard } from "lucide-react";
 import { projects, type Project } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading } from "./primitives";
@@ -48,9 +48,6 @@ function useTilt() {
 function ProjectLinks({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap gap-3">
-      <LinkButton href={project.liveUrl} primary icon={<ArrowUpRight className="h-4 w-4" />}>
-        View Project
-      </LinkButton>
       <LinkButton href={project.githubUrl} icon={<Github className="h-4 w-4" />}>
         GitHub
       </LinkButton>
@@ -170,7 +167,7 @@ function FeaturedProject({ project }: { project: Project }) {
             <div className="glass absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl px-4 py-3 shadow-card sm:left-8">
               <LayoutDashboard className="h-5 w-5 text-cyan" />
               <div>
-                <p className="font-display text-lg leading-none font-bold">8 pages</p>
+                <p className="font-display text-lg leading-none font-bold">6 pages</p>
                 <p className="text-[11px] text-muted-foreground">Interactive dashboard</p>
               </div>
             </div>

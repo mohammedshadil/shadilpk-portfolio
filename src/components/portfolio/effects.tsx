@@ -299,7 +299,6 @@ export function Loader() {
             </span>
           ))}
           <span className="animate-letter-rise inline-block" style={{ animationDelay: "0.7s" }}>
-            <span className="animate-dot-pop inline-block text-cyan">.</span>
           </span>
           <span className="animate-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-foreground/25 to-transparent" />
         </p>

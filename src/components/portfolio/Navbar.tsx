@@ -41,7 +41,6 @@ export function Navbar() {
           aria-label="Back to top"
         >
           {profile.logo.replace(".", "")}
-          <span className="text-cyan">.</span>
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
