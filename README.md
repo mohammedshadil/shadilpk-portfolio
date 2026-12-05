@@ -42,13 +42,19 @@ This repository contains the source code for my personal portfolio website, show
 - Developed KPIs for sales, orders, customers, and delivery performance.
 - Explored customer behavior, product performance, and geographical sales.
 
-### 2. Sales Dashboard
-**Tools:** Power BI, Data Visualization
+### 2. Hotel Reservation Analysis Dashboard
+**Tools:** Microsoft Excel, Pivot Tables, Data Visualization
 
-- Developed an interactive sales dashboard.
-- Analyzed sales performance and business trends.
-- Created visual reports to support data-driven decision-making.
+- Developed an interactive Excel dashboard to analyze 36,275 hotel reservation records, focusing on booking trends, customer behavior, and cancellation patterns.
+- Analyzed key booking metrics, revenue performance, and guest trends to identify business insights.
+- Created visual reports to support data-driven decisions and recommend improvements in hotel booking operations.
 
+### 3. Predictive Maintenance – Machine Failure Prediction
+**Tools:** Python, Machine Learning, Scikit-learn
+
+- Developed a machine learning model using the AI4I 2020 dataset to predict potential machine failures based on operational parameters.
+- Applied Logistic Regression, Decision Tree, Random Forest, KNN and SVC algorithms to evaluate model performance.
+- Analyzed machine operating conditions to support predictive maintenance and reduce unexpected equipment downtime.
 ---
 
 ## 🌐 Portfolio Website
