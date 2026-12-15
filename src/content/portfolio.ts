@@ -33,7 +33,7 @@ export const profile = {
     "I'm Mohammed Shadil PK, a passionate and motivated aspiring Data Analyst. I enjoy working with data, discovering meaningful patterns, and presenting information through compelling visualizations.",
     "As a fresher, I'm continuously developing my analytical and technical skills through practical projects and real-world datasets. My goal is to transform data into valuable business insights and contribute to data-driven decision-making.",
   ],
-  resumeUrl: "/resume.pdf?v=3",
+  resumeUrl: "/resume.pdf?v=4",
 };
 
 // PLACEHOLDERS — replace with your real details.
